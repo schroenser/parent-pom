@@ -3,9 +3,6 @@ name: Release
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write        # push release commits, tags, branches
-
 concurrency:
   group: release
   cancel-in-progress: false
@@ -13,6 +10,8 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -31,3 +30,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: gitflow release
         run: mvn -B gitflow:release
+
+  deploy:
+    needs: release
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
