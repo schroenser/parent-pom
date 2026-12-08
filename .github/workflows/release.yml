@@ -30,4 +30,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: gitflow release
-        run: mvn -B gitflow:Release
+        run: mvn -B gitflow:release
