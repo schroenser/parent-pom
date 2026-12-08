@@ -11,17 +11,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@main
-      - name: Cache Maven repository
-        uses: actions/cache@main
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
       - name: Set up JDK
         uses: actions/setup-java@main
         with:
           java-version: '25'
           distribution: 'corretto'
+          cache: maven
       - name: Maven verify
         run: mvn -B -U -DperformRelease=true verify
