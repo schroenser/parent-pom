@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write        # push release commits, tags, branches
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+        with:
+          ref: develop
+          fetch-depth: 0
+      - name: Set up JDK
+        uses: actions/setup-java@main
+        with:
+          java-version: '25'
+          distribution: 'corretto'
+          cache: maven
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: gitflow release
+        run: mvn -B gitflow:Release
